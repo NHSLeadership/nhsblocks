@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", ":semanticCommits"],
-  "baseBranchPatterns": ["develop"],
+  "baseBranchPatterns": ["master"],
   "composerIgnorePlatformReqs": [],
   "timezone": "Europe/London",
   "schedule": ["* 9-16 * * 1-5"],
