@@ -13,7 +13,7 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: node scripts/version.js check "$TAG"
       - name: WordPress Plugin Deploy
-        uses: 10up/action-wordpress-plugin-deploy@e6a227995083578a04f0d9b15a6e806b7155e344 # 1.4.1
+        uses: 10up/action-wordpress-plugin-deploy@0dc3f76f710b55cd07aa546a77bc103a0f1f2f7a # 1.5.0
         env:
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
