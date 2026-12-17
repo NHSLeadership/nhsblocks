@@ -9,9 +9,9 @@ jobs:
   hookdocs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e # v1.2.0
       - name: Use Node.js 10
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@f1f314fca9dfce2769ece7d933488f076716723e # v1.4.6
         with:
           node-version: '10.24.1'
       - name: npm install, and build docs
@@ -19,7 +19,7 @@ jobs:
           npm install
           npm run build:docs
       - name: Deploy to GH Pages
-        uses: maxheld83/ghpages@v0.3.0
+        uses: maxheld83/ghpages@68f783a4f5313d776c1599e18479607e71c9c738 # v0.3.0
         env:
           BUILD_DIR: 'hookdocs/'
           GH_PAT: ${{ secrets.GH_PAT }}
