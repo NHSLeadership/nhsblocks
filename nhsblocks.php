@@ -8,8 +8,8 @@
  * Requires at least: 5.0
  * Tested up to: 7.1
  *
- * Version: 2.0.0
- * Stable tag: 2.0.0
+ * Version: 2.0.1
+ * Stable tag: 2.0.1
  *
  * @package nhsblocks
  */
