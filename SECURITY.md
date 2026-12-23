@@ -37,17 +37,13 @@ These dependencies are used only during local development and build
 or shipped** with the WordPress plugin. Running
 `npm audit --omit=dev` reports no vulnerabilities.
 
-### Current overrides (as of 2.0.0)
+### Current overrides (as of 2.0.1)
 
-- serialize-javascript → ^7.0.5  
-  Reason: Addresses high-severity vulnerabilities reported in
-  transitive usage via `copy-webpack-plugin`. Development-only.
-
-- katex → 0.19.0  
+- katex → 0.19.1  
   Reason: Addresses a vulnerability (TODO: advisory ID) in transitive
   development dependencies. Development-only.
 
-- smol-toml → 1.9.0  
+- smol-toml → 1.9.1  
   Reason: Addresses a vulnerability (TODO: advisory ID) in transitive
   development dependencies. Development-only.
 
@@ -55,13 +51,7 @@ or shipped** with the WordPress plugin. Running
   Reason: Addresses a vulnerability (TODO: advisory ID) in transitive
   development dependencies. Development-only.
 
-- postcss-selector-parser → 7.1.6  
-  Reason: Addresses a vulnerability (TODO: advisory ID) in a transitive
-  dependency of `cssnano`. `cssnano` is declared under `dependencies`
-  but is used at build time only, to generate `style.min.css`. It is
-  not executed at runtime and is not shipped with the plugin.
-
-- minimatch → ^11.0.5  
+- minimatch → ^11.0.19  
   Reason: Addresses GHSA-g3hv-75wg-m249 (moderate, denial of service via
   globparts amplification), which affects 7.0.0 to 11.0.0. Pulled in by
   `@wordpress/scripts` through `eslint`, `@eslint/config-array`,
@@ -69,13 +59,37 @@ or shipped** with the WordPress plugin. Running
   override applies to all copies, including older 3.x copies; build and
   linting have been validated with it. Development-only.
 
-- deepmerge → 4.1.1  
-  Reason: Addresses GHSA-gcqx-w48m-w2h4 (low, prototype poisoning in
-  `mergeObject()`), which affects 4.2.0 and later. No patched release
-  exists, so the override pins the last unaffected version. Used only by
-  `@svgr/plugin-svgo` (via `@svgr/webpack` → `@wordpress/scripts`) to
-  merge SVGO configuration at build time. Development-only. Remove this
-  override once a patched `deepmerge` is released or upstream drops it.
+- css-what → ^8.1.0  
+  Reason: Addresses GHSA-4x64-245j-54h4 (CSS injection through
+  re-emitted structural delimiters), GHSA-2xp8-p559-r942 and
+  GHSA-9j36-46c5-8qff (stack exhaustion when parsing or serialising
+  deeply nested selectors), which affect 3.0.0 to 8.0.x. Pulled in
+  through `css-select` by `svgo` (via `postcss-svgo`, which `cssnano`
+  uses at build time to generate `style.min.css`) and by
+  `@svgr/webpack` in `@wordpress/scripts`. Not shipped with the plugin.
+
+- css-select → ^7.0.0  
+  Reason: Addresses the `domutils` advisories GHSA-qx47-vpjg-465w,
+  GHSA-42h4-gpjh-8xhf, GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj,
+  GHSA-pvqx-4ghw-x6gp and GHSA-67qx-9g9r-35qr, which affect `domutils`
+  up to 4.0.2. `domutils` is only pulled in by `css-select`, and
+  `css-select` 5 and 6 (used by `svgo` 3 and 4) require `domutils` 3.x.
+  `css-select` 7 uses `domutils` ^4.0.2, which resolves to a fixed
+  release. Build-time only; `svgo` output and `style.min.css` have been
+  validated as unchanged. Not shipped with the plugin.
+
+css-what 8, css-select 7 and domutils 4 are ESM-only and are loaded by
+CommonJS packages through `require()`, so the build needs Node.js
+20.19+ or 22.12+.
+
+### Removed overrides (in 2.0.1)
+
+- serialize-javascript: upstream now resolves to a version with no
+  known vulnerabilities.
+- postcss-selector-parser: no longer pinned. The lockfile resolves to
+  7.2.1 and 6.1.6, which both include the fix for GHSA-67xj-gfww-g738
+  (quadratic selector parsing, fixed in 7.1.8 and 6.1.6).
+- deepmerge: GHSA-gcqx-w48m-w2h4 was withdrawn on 16 November 2026.
 
 ### Known accepted risks
 

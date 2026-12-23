@@ -3,5 +3,5 @@
 		'lodash',
 		'react-jsx-runtime'
 	),
-	'version' => '19fa21c0aeb562c36eb0'
+	'version' => '405641cf02d4cf962edf'
 );
