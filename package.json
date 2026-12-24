@@ -46,7 +46,7 @@
     "katex": "0.19.1",
     "smol-toml": "1.9.1",
     "js-yaml": "5.4.3",
-    "minimatch": "^11.0.19",
+    "minimatch": "^11.0.20",
     "css-what": "^8.1.0",
     "css-select": "^7.0.0"
   }
